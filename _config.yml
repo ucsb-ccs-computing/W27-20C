@@ -1,0 +1,97 @@
+plugins:
+  - jekyll-remote-theme
+  - jekyll-include-cache
+
+remote_theme: ucsb-cs-course-repos/course-repo-jekyll-theme
+
+url: https://ucsb-ccs-computing.github.io
+baseurl: "/W27-20C"
+
+course: "CMPTGCS 20C"
+qtr: "W27"
+instructor: "Richert Wang"
+quarter: "Winter 2027"
+piazza_url: 
+gauchospace_course_page:
+gradescope_class_url:
+
+github_url: https://github.com/ucsb-ccs-computing/W27-20C
+
+start_week: 1
+start_date: 2026-01-04 00:00:00.00-7:00
+num_weeks: 10
+extra_exam_week: true
+
+cal_dates: >                                                                    
+  [                                                                            
+    {"label":"W27 1st day of instruction", "date":"2027-01-04" },
+    {"label":"MLK Jr. Day", "date":"2027-01-18" },
+    {"label":"Presidents' Day", "date":"2027-02-15" },
+    {"label":"Pong Game Due", "date":"2027-01-25" },
+    {"label":"Educational Game Due", "date":"2027-02-17" },
+    {"label":"Group Project M1 Due", "date":"2027-02-14" },
+    {"label":"Group Project M2 Due", "date":"2027-02-28" },
+    {"label":"Group Project M3 Due", "date":"2027-03-10" },
+    {"label":"W27 instruction ends", "date":"2027-03-12" },
+    {"label":"Lightning Talk Due", "date":"2027-03-01" },                   
+    {"label":"W27 qtr ends", "date":"2027-03-19" }                        
+  ]
+
+kramdown:
+   parse_block_html: true
+   default_lang: cpp
+
+exclude:
+   - vendor
+   - _hwk/keep
+   - _lab/keep
+   - _exam/keep
+   - _lectures/keep
+   - _info/keep        
+include:
+   - _pages
+   
+timezone: America/Los_Angeles
+
+collections:
+  hwk:
+    output: true
+    permalink: /hwk/:path/
+    last_before: false
+  lectures:
+    output: true
+    permalink: /lectures/:path/
+  info:
+    output: true
+    permalink: /info/:path/
+
+defaults:
+  -
+    scope:
+      path: "" # an empty string here means all files in the project
+    values:
+      layout: default
+  - 
+    scope:
+      path: ""
+      type: lectures
+    values:
+      layout: lecture
+  - 
+    scope:
+      path: ""
+      type: hwk
+    values:
+      layout: hwk
+  -
+    scope:
+      path: ""
+      type: info
+    values:
+      layout: default
+  -
+    scope:
+      path: "syllabus.md"
+      type: info
+    values:
+      layout: handout
